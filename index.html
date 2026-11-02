@@ -26,6 +26,7 @@
   <ul class="nav-links">
     <li><a href="#about" data-fi="Tietoa" data-en="About">Tietoa</a></li>
     <li><a href="#skills" data-fi="Taidot" data-en="Skills">Taidot</a></li>
+    <li><a href="#infra" data-fi="Agenttiympäristö" data-en="Agent infra">Agenttiympäristö</a></li>
     <li><a href="#projects" data-fi="Projektit" data-en="Projects">Projektit</a></li>
     <li><a href="#writings" data-fi="Kirjoitukset" data-en="Writings">Kirjoitukset</a></li>
     <li><a href="#experience" data-fi="Kokemus" data-en="Experience">Kokemus</a></li>
@@ -270,10 +271,113 @@
   </div>
 </section>
 
+<!-- AGENTTIYMPÄRISTÖ (interaktiivinen arkkitehtuurikaavio) -->
+<section id="infra">
+  <h2 class="section-title" data-fi="Agenttiympäristö" data-en="Agent infrastructure">Agenttiympäristö</h2>
+  <p class="infra-lead" data-fi="Kotipalvelimellani pyörii pieni tekoälyagenttien &quot;yritys&quot;: agentit koodaavat yöllä ja avaavat muutosehdotuksia, ja minä päätän, mitä otetaan käyttöön. Klikkaa osaa nähdäksesi, mitä se tekee ja miksi." data-en="My home server runs a small &quot;company&quot; of AI agents: they write code overnight and open pull requests, and I decide what ships. Click a part to see what it does and why.">Kotipalvelimellani pyörii pieni tekoälyagenttien "yritys": agentit koodaavat yöllä ja avaavat muutosehdotuksia, ja minä päätän, mitä otetaan käyttöön. Klikkaa osaa nähdäksesi, mitä se tekee ja miksi.</p>
+  <div class="infra-wrap">
+    <svg class="infra-svg" viewBox="0 0 900 470" role="group" aria-label="Arkkitehtuurikaavio">
+      <defs>
+        <marker id="nuoli" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="infra-arrowhead"/>
+        </marker>
+      </defs>
+      <!-- ulkoiset -->
+      <g class="infra-node infra-ext" data-node="tony" tabindex="0" role="button"><rect x="70" y="22" width="160" height="50" rx="8"/><text x="150" y="52" data-fi="Minä (päätökset)" data-en="Me (decisions)">Minä (päätökset)</text></g>
+      <g class="infra-node infra-ext" data-node="github" tabindex="0" role="button"><rect x="300" y="22" width="160" height="50" rx="8"/><text x="380" y="52">GitHub</text></g>
+      <g class="infra-node infra-ext" data-node="mallit" tabindex="0" role="button"><rect x="530" y="22" width="160" height="50" rx="8"/><text x="610" y="52" data-fi="Kielimallit" data-en="LLM providers">Kielimallit</text></g>
+      <g class="infra-node infra-ext" data-node="pilvi" tabindex="0" role="button"><rect x="720" y="22" width="160" height="50" rx="8"/><text x="800" y="52" data-fi="Pilvi-Claude" data-en="Cloud Claude">Pilvi-Claude</text></g>
+      <!-- isäntä -->
+      <g class="infra-node infra-host" data-node="proxmox" tabindex="0" role="button"><rect x="20" y="100" width="860" height="350" rx="12"/><text x="40" y="436" class="infra-host-label" data-fi="Proxmox-kotipalvelin · Tailscale-verkko" data-en="Proxmox home server · Tailscale network">Proxmox-kotipalvelin · Tailscale-verkko</text></g>
+      <!-- yhteydet (piirretään isäntälaatikon päälle) -->
+      <g class="infra-edges">
+        <path d="M230,47 L298,47" marker-end="url(#nuoli)"/>
+        <path d="M460,36 Q590,4 720,36" marker-start="url(#nuoli)" marker-end="url(#nuoli)"/>
+        <path d="M300,120 L372,74" marker-end="url(#nuoli)"/>
+        <path d="M350,160 L518,160" marker-end="url(#nuoli)"/>
+        <path d="M610,120 L610,74" marker-end="url(#nuoli)"/>
+        <path d="M610,200 L610,248" marker-end="url(#nuoli)"/>
+        <path d="M520,285 L538,285" marker-end="url(#nuoli)"/>
+        <path d="M150,200 L150,248" marker-end="url(#nuoli)" class="infra-edge-planned"/>
+      </g>
+      <g class="infra-node" data-node="agentit" tabindex="0" role="button"><rect x="70" y="120" width="280" height="80" rx="8"/><text x="210" y="152" data-fi="Agentit" data-en="Agents">Agentit</text><text x="210" y="176" class="infra-sub" data-fi="tehtäväjono + yöjono" data-en="task queue + night queue">tehtäväjono + yöjono</text></g>
+      <g class="infra-node" data-node="litellm" tabindex="0" role="button"><rect x="520" y="120" width="180" height="80" rx="8"/><text x="610" y="152">LiteLLM</text><text x="610" y="176" class="infra-sub" data-fi="reititys + kulukatot" data-en="routing + cost caps">reititys + kulukatot</text></g>
+      <g class="infra-node" data-node="hiekka" tabindex="0" role="button"><rect x="70" y="250" width="160" height="80" rx="8" class="infra-planned"/><text x="150" y="282" data-fi="Hiekkalaatikko" data-en="Sandbox">Hiekkalaatikko</text><text x="150" y="306" class="infra-sub" data-fi="tulossa" data-en="coming">tulossa</text></g>
+      <g class="infra-node" data-node="postgres" tabindex="0" role="button"><rect x="540" y="250" width="140" height="70" rx="8"/><text x="610" y="290">Postgres</text></g>
+      <g class="infra-node" data-node="gitea" tabindex="0" role="button"><rect x="380" y="250" width="140" height="70" rx="8"/><text x="450" y="290">Gitea</text></g>
+      <g class="infra-node" data-node="valvonta" tabindex="0" role="button"><rect x="700" y="250" width="160" height="70" rx="8"/><text x="780" y="282" data-fi="Valvonta" data-en="Monitoring">Valvonta</text><text x="780" y="304" class="infra-sub">Uptime Kuma</text></g>
+      <g class="infra-node" data-node="kopiot" tabindex="0" role="button"><rect x="70" y="380" width="160" height="40" rx="8"/><text x="150" y="405" data-fi="Varmuuskopiot" data-en="Backups">Varmuuskopiot</text></g>
+    </svg>
+    <div class="infra-panel" id="infraPanel" aria-live="polite">
+      <div class="infra-panel-title" id="infraTitle" data-fi="Valitse osa kaaviosta" data-en="Pick a part of the diagram">Valitse osa kaaviosta</div>
+      <p class="infra-panel-text" id="infraText" data-fi="Jokaisesta osasta näet, mitä se tekee ja minkä päätöksen takia se on rakennettu näin." data-en="For each part you'll see what it does and which decision shaped it.">Jokaisesta osasta näet, mitä se tekee ja minkä päätöksen takia se on rakennettu näin.</p>
+    </div>
+  </div>
+  <div class="infra-stats">
+    <div class="infra-stat"><span class="infra-num">82</span><span data-fi="yhdistettyä muutosta agenttiympäristön koodiin yhdessä viikossa (26.10.–1.11.2026)" data-en="changes merged into the agent platform in one week (26 Oct–1 Nov 2026)">yhdistettyä muutosta agenttiympäristön koodiin yhdessä viikossa (26.10.–1.11.2026)</span></div>
+    <div class="infra-stat"><span class="infra-num">1 700+</span><span data-fi="automaattista testiä julkisissa repoissa" data-en="automated tests across the public repos">automaattista testiä julkisissa repoissa</span></div>
+    <div class="infra-stat"><span class="infra-num">6</span><span data-fi="julkaistua pakettia npm:ssä ja PyPI:ssä, lisäksi GitHub Marketplace" data-en="published packages on npm and PyPI, plus GitHub Marketplace">julkaistua pakettia npm:ssä ja PyPI:ssä, lisäksi GitHub Marketplace</span></div>
+  </div>
+</section>
+
 <!-- PROJEKTIT -->
 <section id="projects">
   <h2 class="section-title" data-fi="Projektit" data-en="Projects">Projektit</h2>
   <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-title">mcp-doctor</div>
+      <p class="project-desc" data-fi="Terveystarkastus MCP-palvelimille: kättely, työkalujen skeemojen tarkistus, savuajo, tokenimittari ja OAuth-tarkistus. CLI ja GitHub Action, poistumiskoodi CI:lle. Julkaistu npm:ssä (0.5.0) ja GitHub Marketplacessa." data-en="Health check for MCP servers: handshake, tool-schema lint, smoke calls, token budget and OAuth check. CLI and GitHub Action with a CI exit code. Published on npm (0.5.0) and GitHub Marketplace.">Terveystarkastus MCP-palvelimille: kättely, työkalujen skeemojen tarkistus, savuajo, tokenimittari ja OAuth-tarkistus. CLI ja GitHub Action, poistumiskoodi CI:lle. Julkaistu npm:ssä (0.5.0) ja GitHub Marketplacessa.</p>
+      <div class="project-tags"><span class="tag">TypeScript</span><span class="tag">MCP</span><span class="tag">GitHub Action</span></div>
+      <div class="project-links">
+        <a href="https://github.com/tonyweckstrom1987/mcp-doctor" target="_blank" rel="noopener">⬡ GitHub</a>
+        <a href="https://www.npmjs.com/package/@tonyweckstrom/mcp-doctor" target="_blank" rel="noopener">npm</a>
+        <a href="https://github.com/marketplace/actions/mcp-doctor-health-check" target="_blank" rel="noopener">Marketplace</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">llm-stopcheck</div>
+      <p class="project-desc" data-fi="Pieni Python-kirjasto ja CLI, joka huomaa kielimallin hiljaiset epäonnistumiset: max_tokens-katkaisu, päättelybudjetin loppuminen, tyhjä vastaus ja sisältösuodatin. Palauttaa vakaan virhekoodin puolikkaan vastauksen sijaan. PyPI:ssä." data-en="A tiny Python library and CLI that catches silent LLM failures: max_tokens truncation, exhausted reasoning budget, empty output and content filters. Returns a stable error code instead of half an answer. On PyPI.">Pieni Python-kirjasto ja CLI, joka huomaa kielimallin hiljaiset epäonnistumiset: max_tokens-katkaisu, päättelybudjetin loppuminen, tyhjä vastaus ja sisältösuodatin. Palauttaa vakaan virhekoodin puolikkaan vastauksen sijaan. PyPI:ssä.</p>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">LLMOps</span></div>
+      <div class="project-links">
+        <a href="https://github.com/tonyweckstrom1987/llm-stopcheck" target="_blank" rel="noopener">⬡ GitHub</a>
+        <a href="https://pypi.org/project/llm-stopcheck/" target="_blank" rel="noopener">PyPI</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">evalkit</div>
+      <p class="project-desc" data-fi="Aja sama prompt-sarja usealla mallilla ja estä regressiot CI:ssä: CLI vertaa tuloksia edelliseen hyväksyttyyn ajoon. npm:ssä." data-en="Run the same prompt suite on several models and block regressions in CI: the CLI compares results to the last approved run. On npm.">Aja sama prompt-sarja usealla mallilla ja estä regressiot CI:ssä: CLI vertaa tuloksia edelliseen hyväksyttyyn ajoon. npm:ssä.</p>
+      <div class="project-tags"><span class="tag">TypeScript</span><span class="tag">Eval</span></div>
+      <div class="project-links">
+        <a href="https://github.com/tonyweckstrom1987/evalkit" target="_blank" rel="noopener">⬡ GitHub</a>
+        <a href="https://www.npmjs.com/package/@tonyweckstrom/evalkit" target="_blank" rel="noopener">npm</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">llm-cassette</div>
+      <p class="project-desc" data-fi="Tallenna kielimallikutsujen vastaukset kerran ja toista ne testeissä: nopeat, ilmaiset ja vakaat testit ilman verkkoa. npm:ssä." data-en="Record LLM API responses once and replay them in tests: fast, free and deterministic tests without network. On npm.">Tallenna kielimallikutsujen vastaukset kerran ja toista ne testeissä: nopeat, ilmaiset ja vakaat testit ilman verkkoa. npm:ssä.</p>
+      <div class="project-tags"><span class="tag">TypeScript</span><span class="tag">Testing</span></div>
+      <div class="project-links">
+        <a href="https://github.com/tonyweckstrom1987/llm-cassette" target="_blank" rel="noopener">⬡ GitHub</a>
+        <a href="https://www.npmjs.com/package/@tonyweckstrom/llm-cassette" target="_blank" rel="noopener">npm</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">ai-pr-reviewer-action</div>
+      <p class="project-desc" data-fi="GitHub Action, joka kirjoittaa pull requestista yhden tekoälykommentin. Kova tokenkatto, selvä &quot;en tiedä&quot; -vastaus eikä pääsyä PR:n koodiin tai salaisuuksiin. Toimii OpenAI-yhteensopivien rajapintojen kanssa." data-en="A GitHub Action that writes one AI review comment on a pull request. Hard token cap, a clear &quot;I don't know&quot; answer and no access to the PR's code or secrets. Works with any OpenAI-compatible API.">GitHub Action, joka kirjoittaa pull requestista yhden tekoälykommentin. Kova tokenkatto, selvä "en tiedä" -vastaus eikä pääsyä PR:n koodiin tai salaisuuksiin. Toimii OpenAI-yhteensopivien rajapintojen kanssa.</p>
+      <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">GitHub Action</span></div>
+      <div class="project-links">
+        <a href="https://github.com/tonyweckstrom1987/ai-pr-reviewer-action" target="_blank" rel="noopener">⬡ GitHub</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">agentti-pohja</div>
+      <p class="project-desc" data-fi="Agenttiympäristön runko puhtaalla Pythonilla: kulukatot koodissa, työkaluton LLM-asiakas, &quot;en tiedä&quot; hyväksyttynä tuloksena sekä tehtävä- ja yöjonot, joissa agentti toimii omana käyttäjänään PR-tasolla. Mukana tapaustutkimus." data-en="The agent platform's core in pure Python: cost caps in code, a tool-less LLM client, &quot;I don't know&quot; as a valid result, and task and night queues where the agent runs as its own user at PR level. Includes a case study.">Agenttiympäristön runko puhtaalla Pythonilla: kulukatot koodissa, työkaluton LLM-asiakas, "en tiedä" hyväksyttynä tuloksena sekä tehtävä- ja yöjonot, joissa agentti toimii omana käyttäjänään PR-tasolla. Mukana tapaustutkimus.</p>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">AI agents</span><span class="tag">Proxmox</span></div>
+      <div class="project-links">
+        <a href="https://github.com/tonyweckstrom1987/agentti-pohja" target="_blank" rel="noopener">⬡ GitHub</a>
+        <a href="https://github.com/tonyweckstrom1987/agentti-pohja/blob/main/docs/tapaustutkimus.md" target="_blank" rel="noopener" data-fi="Tapaustutkimus" data-en="Case study">Tapaustutkimus</a>
+      </div>
+    </div>
     <div class="project-card">
       <div class="project-title" data-fi="Avaruusportfolio" data-en="Space Portfolio">Avaruusportfolio</div>
       <p class="project-desc" data-fi="Avaruusteemainen henkilökohtainen verkkosivusto. Video-tausta, animoitu navigointi ja responsiivinen rakenne." data-en="Space-themed personal website. Video background, animated navigation and responsive layout.">
@@ -289,8 +393,8 @@
     </div>
     <div class="project-card">
       <div class="project-title">mcp-server-git-history</div>
-      <p class="project-desc" data-fi="MCP-palvelin, joka antaa tekoälyagenteille työkalut Git-historian tutkimiseen: commit-haku, tiedoston historia, blame, kontribuuttorit ja diffit. Julkaistu npm:ssä (v1.1.1) ja virallisessa MCP-rekisterissä (io.github.tonyweckstrom1987/git-history)." data-en="MCP server that gives AI agents tools for exploring Git history: commit search, file history, blame, contributors and diffs. Published on npm (v1.1.1) and in the official MCP registry (io.github.tonyweckstrom1987/git-history).">
-        MCP-palvelin, joka antaa tekoälyagenteille työkalut Git-historian tutkimiseen: commit-haku, tiedoston historia, blame, kontribuuttorit ja diffit. Julkaistu npm:ssä (v1.1.1) ja virallisessa MCP-rekisterissä (io.github.tonyweckstrom1987/git-history).
+      <p class="project-desc" data-fi="MCP-palvelin, joka antaa tekoälyagenteille työkalut Git-historian tutkimiseen: commit-haku, tiedoston historia, blame, kontribuuttorit ja diffit. Julkaistu npm:ssä (v1.1.2) ja virallisessa MCP-rekisterissä (io.github.tonyweckstrom1987/git-history)." data-en="MCP server that gives AI agents tools for exploring Git history: commit search, file history, blame, contributors and diffs. Published on npm (v1.1.2) and in the official MCP registry (io.github.tonyweckstrom1987/git-history).">
+        MCP-palvelin, joka antaa tekoälyagenteille työkalut Git-historian tutkimiseen: commit-haku, tiedoston historia, blame, kontribuuttorit ja diffit. Julkaistu npm:ssä (v1.1.2) ja virallisessa MCP-rekisterissä (io.github.tonyweckstrom1987/git-history).
       </p>
       <div class="project-tags">
         <span class="tag">JavaScript</span>
@@ -560,6 +664,51 @@
   }
 
   applyThemeIcon(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+  // ===== AGENTTIYMPÄRISTÖN KAAVIO =====
+  const infraData = {
+    tony: {fi: ["Minä (päätökset)", "Luen aamulla lyhyen koosteen, yhdistän muutokset ja teen päätökset: kulukatot, oikeudet ja käyttöönotot. Agentit ehdottavat, ihminen päättää."],
+           en: ["Me (decisions)", "Each morning I read a short summary, merge changes and make the calls: cost caps, permissions and deployments. Agents propose, a human decides."]},
+    github: {fi: ["GitHub", "Kaikki koodi ja agenttien muutosehdotukset. Agentit avaavat pull requestit erillisen bottitilin forkista, ja jokainen muutos kulkee PR:n ja automaattisten testien kautta."],
+             en: ["GitHub", "All code and the agents' change proposals. Agents open pull requests from a separate bot account's fork, and every change goes through a PR and automated tests."]},
+    mallit: {fi: ["Kielimallit", "Rutiinityöhön halvat mallit OpenRouterin kautta (esim. DeepSeek, Qwen), vaativaan koodaukseen ja tarkastukseen Claude. Malli valitaan aliaksella, joten koodi ei riipu yhdestä toimittajasta."],
+             en: ["LLM providers", "Cheap models via OpenRouter (e.g. DeepSeek, Qwen) for routine work, Claude for demanding coding and review. Models are picked by alias, so the code doesn't depend on a single vendor."]},
+    pilvi: {fi: ["Pilvi-Claude", "Pilvessä ajettavat Claude-istunnot suunnittelevat kanssani, tarkastavat työtä ja välittävät tehtäviä palvelimelle yksityisen Git-repon kautta. Pilvestä ei ole suoraa yhteyttä kotiverkkoon."],
+            en: ["Cloud Claude", "Claude sessions in the cloud plan with me, review work and hand tasks to the server through a private Git repo. There is no direct connection from the cloud into the home network."]},
+    proxmox: {fi: ["Proxmox-kotipalvelin", "Yksi pieni toimistokone, jonka Proxmox jakaa kevyiksi Linux-konteiksi (LXC). Jokaisella palvelulla on oma kontti, joten vika yhdessä ei kaada muita. Etäkäyttö kulkee Tailscalen yksityisen verkon kautta."],
+              en: ["Proxmox home server", "One small office PC that Proxmox splits into lightweight Linux containers (LXC). Each service has its own container, so a failure in one doesn't take down the others. Remote access goes through a private Tailscale network."]},
+    agentit: {fi: ["Agentit", "Kaksi jonoa: tehtäväjono ajaa yksittäisiä tehtäviä ja yöjono toistuvia töitä omilla budjeteillaan. Agentti ajetaan omana Linux-käyttäjänään ilman pääsyä avaimiin, ja se voi vain ehdottaa muutoksia. Tärkeimmät rajat ovat koodissa ja käyttöoikeuksissa, eivät pelkissä ohjeissa."],
+              en: ["Agents", "Two queues: a task queue for one-off jobs and a night queue for recurring work, each with its own budget. The agent runs as its own Linux user with no access to keys and can only propose changes. The key limits live in code and permissions, not just in the prompt."]},
+    litellm: {fi: ["LiteLLM", "Välityspalvelin kaikille mallikutsuille. Jokaisella agentilla on oma virtuaaliavain ja kulukatto, joten yksikään agentti ei voi kuluttaa enempää kuin sille on annettu. Kulut kirjataan tietokantaan."],
+              en: ["LiteLLM", "A proxy for every model call. Each agent has its own virtual key and spending cap, so no agent can spend more than it was given. Costs are logged to the database."]},
+    hiekka: {fi: ["Hiekkalaatikko (rakenteilla)", "Eristetty kontti vieraan koodin ajamiseen: MCP-palvelinten terveystarkastukset ja agenttien kokeilut. Ei avaimia eikä pääsyä muihin kontteihin, ja se palautetaan puhtaaksi jokaisen ajon jälkeen."],
+             en: ["Sandbox (in progress)", "An isolated container for running untrusted code: MCP server health checks and agent experiments. No keys, no access to other containers, and it is reset to a clean state after every run."]},
+    postgres: {fi: ["Postgres", "Tietokanta LiteLLM:n kulukirjanpidolle ja Gitealle. Käynnistysjärjestys on määritelty: tietokanta ensin, sitten sitä käyttävät palvelut."],
+               en: ["Postgres", "Database for LiteLLM's cost accounting and for Gitea. Startup order is defined: the database first, then the services that depend on it."]},
+    gitea: {fi: ["Gitea", "Oma Git-palvelin kotona yksityisille töille. Tulossa: automaattiset peilikopiot kaikista GitHub-repoista."],
+            en: ["Gitea", "A self-hosted Git server for private work. Coming next: automatic mirrors of all GitHub repos."]},
+    valvonta: {fi: ["Valvonta", "Uptime Kuma valvoo palveluita ja lähettää Telegram-hälytyksen, kun jokin kaatuu. Lisäksi ajastetut työt hälyttävät epäonnistuessaan."],
+               en: ["Monitoring", "Uptime Kuma watches the services and sends a Telegram alert when something goes down. Scheduled jobs also alert when they fail."]},
+    kopiot: {fi: ["Varmuuskopiot", "Konttien varmuuskopiot otetaan säännöllisesti, ja palautus on testattu palauttamalla kontti oikeasti. Seuraavaksi salattu kopio toiseen paikkaan."],
+             en: ["Backups", "Container backups run regularly, and restore has been tested by actually restoring a container. Next: an encrypted copy in a second location."]}
+  };
+  let infraValittu = null;
+  function naytaInfra(id) {
+    const d = infraData[id];
+    if (!d) return;
+    infraValittu = id;
+    const t = document.getElementById('infraTitle');
+    const p = document.getElementById('infraText');
+    t.setAttribute('data-fi', d.fi[0]); t.setAttribute('data-en', d.en[0]);
+    p.setAttribute('data-fi', d.fi[1]); p.setAttribute('data-en', d.en[1]);
+    t.textContent = d[currentLang][0];
+    p.textContent = d[currentLang][1];
+    document.querySelectorAll('.infra-node').forEach(n => n.classList.toggle('active', n.dataset.node === id));
+  }
+  document.querySelectorAll('.infra-node').forEach(n => {
+    n.addEventListener('click', e => { e.stopPropagation(); naytaInfra(n.dataset.node); });
+    n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); naytaInfra(n.dataset.node); } });
+  });
 </script>
 
 </body>

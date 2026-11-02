@@ -447,3 +447,30 @@ footer {
   .hero-img-wrap img { width: 150px; height: 150px; }
   .intern-banner { padding: 0.8rem 1rem; }
 }
+
+/* ===== AGENTTIYMPÄRISTÖ ===== */
+.infra-lead { color: var(--text-dim); max-width: 760px; margin-bottom: 1.5rem; }
+.infra-wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.infra-svg { width: 100%; height: auto; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; }
+.infra-edges path { fill: none; stroke: var(--border); stroke-width: 2; }
+.infra-arrowhead { fill: var(--text-dim); }
+.infra-edges path { stroke: var(--text-dim); }
+.infra-edges .infra-edge-planned { stroke-dasharray: 5 4; }
+.infra-node { cursor: pointer; outline: none; }
+.infra-node rect { fill: var(--bg3); stroke: var(--border); stroke-width: 1.5; transition: stroke 0.2s, fill 0.2s; }
+.infra-node text { fill: var(--white); font-size: 18px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.infra-node .infra-sub { fill: var(--text-dim); font-size: 14px; font-weight: 400; }
+.infra-host > rect { fill: var(--bg); stroke-dasharray: 6 4; }
+.infra-host .infra-host-label { text-anchor: start; fill: var(--text-dim); font-size: 15px; font-weight: 400; }
+.infra-ext rect { stroke: var(--accent); }
+.infra-planned { stroke-dasharray: 5 4; }
+.infra-node:hover rect, .infra-node:focus-visible rect { stroke: var(--accent); stroke-width: 2.5; }
+.infra-host:hover > rect, .infra-host:focus-visible > rect { stroke: var(--accent); }
+.infra-node.active rect { stroke: var(--green); stroke-width: 2.5; }
+.infra-panel { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; min-height: 160px; }
+.infra-panel-title { font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+.infra-panel-text { color: var(--text); font-size: 0.92rem; }
+.infra-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.infra-stat { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; color: var(--text-dim); font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.infra-num { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+@media (max-width: 800px) { .infra-wrap { grid-template-columns: 1fr; } }
